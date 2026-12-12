@@ -77,3 +77,29 @@ test("structured data describes the site, the app and its author, with absolute 
   const urls = JSON.stringify(data).match(/"(url|@id)":"[^"]*"/g) ?? [];
   for (const entry of urls) expect(entry).toMatch(/"(https?:\/\/)/);
 });
+
+/** Width and height from a PNG's header (IHDR). */
+function pngSize(bytes: Buffer) {
+  expect(bytes.subarray(1, 4).toString("ascii")).toBe("PNG");
+  return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
+}
+
+test("the share image and the Apple touch icon are served at their sizes", async ({ page, request }) => {
+  await page.goto("/");
+  const ogImage = await meta(page, "property", "og:image");
+  expect(ogImage).toMatch(new RegExp(`^${SITE_URL}/opengraph-image\\.png`));
+  expect(await meta(page, "property", "og:image:width")).toBe("1200");
+  expect(await meta(page, "property", "og:image:height")).toBe("630");
+  expect(await meta(page, "property", "og:image:alt")).toContain("Know if your data fits");
+  // X reads the same image through the twitter tags.
+  expect(await meta(page, "name", "twitter:image")).toBe(ogImage);
+
+  const og = await request.get(new URL(ogImage!).pathname + new URL(ogImage!).search);
+  expect(og.headers()["content-type"]).toBe("image/png");
+  expect(pngSize(await og.body())).toEqual({ width: 1200, height: 630 });
+
+  const appleHref = await page.locator('link[rel="apple-touch-icon"]').getAttribute("href");
+  const apple = await request.get(appleHref!);
+  expect(apple.headers()["content-type"]).toBe("image/png");
+  expect(pngSize(await apple.body())).toEqual({ width: 180, height: 180 });
+});
