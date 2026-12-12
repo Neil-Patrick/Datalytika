@@ -39,6 +39,7 @@ Your data never leaves your device. This is guaranteed by how the app is built, 
 - **No uploads.** No request carries file contents. The UI tests check that analyzing, charting and exporting make no requests outside the site. Loading a sample fetches a static file from the site itself.
 - **Nothing persisted.** There's no localStorage, IndexedDB, cookies, or URL parameters for data. **Clear**, or loading another file, stops the worker and releases the dataset, the report, the form, and every chart.
 - **No third-party scripts**, analytics, or error reporting.
+- **The browser enforces it too.** Every response carries a Content-Security-Policy (set in `next.config.ts`) whose `connect-src 'self'` blocks any request to another site, so even a bug or a compromised dependency couldn't send data away. The policy also blocks plugins, framing and `<base>` changes, and other headers turn off MIME sniffing and unused device features (camera, microphone, location). Scripts still allow inline code, because Next.js's own inline scripts need it unless every page is rendered on the server. The UI tests check the headers and run a full check under the policy with no violations.
 - **Values are shown as text only**, never as HTML.
 - **Exports are safe to open in spreadsheets.** In the Markdown export, values starting with `=`, `+`, `-`, `@`, a tab, or a carriage return get a leading `'`. The JSON export keeps values exact.
 
