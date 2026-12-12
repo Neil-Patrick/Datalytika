@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, JetBrains_Mono, Manrope } from "next/font/google";
 import { InlineScript } from "@/components/InlineScript";
 import { IntroLoader } from "@/components/intro/IntroLoader";
+import { copy } from "@/content/copy";
 import { introInitScript } from "@/lib/intro";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 /*
@@ -29,10 +31,34 @@ const mono = JetBrains_Mono({
   preload: false,
 });
 
+const { meta } = copy;
+
+/*
+ * Search and link-preview metadata. Relative URLs resolve against SITE_URL
+ * (src/lib/site.ts). The share image and Apple icon are the
+ * opengraph-image.png and apple-icon.png files in this folder.
+ */
 export const metadata: Metadata = {
-  title: "Datassentials",
-  description:
-    "Check a dataset in your browser: profile it and see whether it fits your needs. Nothing is uploaded or stored.",
+  metadataBase: new URL(SITE_URL),
+  title: meta.title,
+  description: meta.description,
+  applicationName: meta.name,
+  authors: [{ name: meta.author }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: meta.name,
+    title: meta.title,
+    description: meta.description,
+    url: "/",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: meta.title,
+    description: meta.description,
+  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

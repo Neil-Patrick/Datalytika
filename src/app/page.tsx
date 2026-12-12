@@ -8,6 +8,7 @@ import { Logo } from "@/components/Logo";
 import { Hero, HowItWorks } from "@/components/Hero";
 import type { ReactNode } from "react";
 import { copy } from "@/content/copy";
+import { SITE_URL } from "@/lib/site";
 
 function LockIcon() {
   return (
@@ -60,9 +61,59 @@ function ContactIcon({ kind }: { kind: ContactKind }) {
   );
 }
 
+/**
+ * Structured data (schema.org JSON-LD) so search engines know what the site
+ * is: the site, the web app, and its author. Only facts shown on the page:
+ * no price, ratings or other claims. A data block, not a script, so the
+ * Content-Security-Policy doesn't apply; "<" is escaped as the Next docs
+ * advise (node_modules/next/dist/docs/01-app/02-guides/json-ld.md).
+ */
+function StructuredData() {
+  const { meta, page } = copy;
+  const link = (kind: ContactKind) => page.contact.links.find((l) => l.kind === kind)!.href;
+  const url = SITE_URL;
+  const author = { "@id": `${url}/#author` };
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${url}/#website`,
+        name: meta.name,
+        url,
+        description: meta.description,
+        inLanguage: "en",
+        author,
+      },
+      {
+        "@type": "WebApplication",
+        "@id": `${url}/#app`,
+        name: meta.name,
+        url,
+        description: meta.description,
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Any (runs in the browser)",
+        browserRequirements: "Requires JavaScript",
+        author,
+      },
+      {
+        "@type": "Person",
+        "@id": author["@id"],
+        name: meta.author,
+        url: link("portfolio"),
+        sameAs: [link("linkedin")],
+      },
+    ],
+  };
+  return (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
+  );
+}
+
 export default function Home() {
   return (
     <>
+      <StructuredData />
       {/* Decorative glow behind the top of the page; breathes slowly. */}
       <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-160 animate-breathe" />
       {/* Slim header: the logo and wordmark only. */}
