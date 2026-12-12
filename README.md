@@ -114,16 +114,44 @@ The first time you run the UI tests, install the browser with `npx playwright in
 
 ## Deploying
 
-The app is a static page with no server code or environment variables, so it deploys to Vercel as a standard Next.js project:
+The app is a static page with no server code and no environment variables to set, so it deploys to Vercel as a standard Next.js project:
 
 1. Import the repository in Vercel. It detects Next.js automatically.
 2. Deploy. No settings or secrets are needed.
+
+The site's public address comes from Vercel itself (see SEO below), so adding a custom domain later needs no code change, only a redeploy.
+
+## SEO
+
+Search engines and link previews get everything from static files built with the page:
+
+| What | Where |
+|---|---|
+| Title, description, canonical link, Open Graph and X tags | `metadata` in `src/app/layout.tsx`; the text is `copy.meta` in `src/content/copy.ts` |
+| `/robots.txt` (everything may be crawled) and `/sitemap.xml` (the one page) | `src/app/robots.ts`, `src/app/sitemap.ts` |
+| Structured data: schema.org `WebSite`, `WebApplication` and the author as `Person`, as one JSON-LD graph | `StructuredData` in `src/app/page.tsx` |
+| Link-preview image (1200×630) and its alt text; Apple touch icon (180×180) | `src/app/opengraph-image.png`, `opengraph-image.alt.txt`, `apple-icon.png` |
+
+- **The site's address** is `SITE_URL` in `src/lib/site.ts`. On Vercel it's built from `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets on every build to the production domain (the custom domain once there is one). Preview deployments use it too, so search engines only ever see one canonical address. Locally it's `http://localhost:3000`.
+- **Deliberately left out:** FAQ structured data (Google stopped showing FAQ rich results for all sites in May 2026), prices and ratings in the structured data (there are none to state), and `lastmod`, `priority` and `changefreq` in the sitemap (Google ignores the last two, and a build date in `lastmod` would claim a change on every deploy).
+- **Regenerating the preview image and icon** after a design or copy change: `npm run build && npm run start -- -p 3100`, then `node scripts/render-og.mjs`. It draws them from the built site, so the fonts, logo and colours are the real ones.
+
+### After the first deploy
+
+Only the site's owner can do these:
+
+1. **Google Search Console:** add the site as a property (a Domain property if you have a custom domain, otherwise a URL-prefix property for the `.vercel.app` address), verify it, then submit `https://<your-domain>/sitemap.xml` under Sitemaps. Use URL Inspection on the home page and choose Request indexing to speed up the first crawl.
+2. **Bing Webmaster Tools** (also feeds DuckDuckGo and Yahoo): sign in and import the site from Search Console.
+3. **Check the link preview** by pasting the address into LinkedIn's Post Inspector or a chat app.
+4. **Update "Live site"** at the top of this README.
+
+Indexing usually takes a few days after the sitemap is submitted.
 
 ## Project structure
 
 ```
 src/
-  app/          page, layout, design tokens (globals.css)
+  app/          page, layout, design tokens (globals.css), robots, sitemap, preview image and icons
   components/   UI: drop zone, requirements popup, fit report, profile, export, Visualize, FAQ
     intro/      the loading screen
     charts/     the chart components (SVG and HTML), their frame and scales
@@ -135,7 +163,7 @@ src/
 e2e/            Playwright tests and fixtures
 public/samples/ generated sample datasets
 public/illustrations/ How it works illustrations (drawn in Figma)
-scripts/        sample generator
+scripts/        sample generator, preview image and Apple icon renderer
 ```
 
 ## Key decisions
