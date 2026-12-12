@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { copy } from "@/content/copy";
 import type { Sample } from "@/content/samples";
@@ -14,17 +15,26 @@ import {
   type RequirementsDraft,
 } from "@/lib/requirements";
 import type { FitReport } from "@/lib/types";
-import { ExportButtons } from "./ExportButtons";
 import { FileDropZone } from "./FileDropZone";
-import { FitReportView } from "./FitReportView";
-import { ProfileView } from "./ProfileView";
-import { RequirementsForm } from "./RequirementsForm";
 import { SamplePicker } from "./SamplePicker";
 import { StatusRegion } from "./StatusRegion";
 import { scrollToElement } from "./smoothScroll";
 import { ToolActionsContext, type ToolActions } from "./ToolActions";
 import { buttonPrimary, buttonSecondary, sheet, sheetHeading } from "./ui";
-import { Visualize } from "./Visualize";
+
+/*
+ * The results views (form, report, export, profile, charts) only show once a
+ * file is analyzed, so they load as one separate chunk instead of with the
+ * page. start() begins that download as soon as a file is chosen; the
+ * analysis and the loading bar's fill of about a second give it time to
+ * arrive before the results show.
+ */
+const loadResults = () => import("./results");
+const RequirementsForm = dynamic(() => loadResults().then((m) => m.RequirementsForm));
+const FitReportView = dynamic(() => loadResults().then((m) => m.FitReportView));
+const ExportButtons = dynamic(() => loadResults().then((m) => m.ExportButtons));
+const ProfileView = dynamic(() => loadResults().then((m) => m.ProfileView));
+const Visualize = dynamic(() => loadResults().then((m) => m.Visualize));
 
 /**
  * The tool: file input, analysis status, requirements, results, and Clear.
@@ -109,6 +119,8 @@ export function DatasetChecker({ intro }: { intro?: ReactNode }) {
     setFormMessage(null);
     setAnnouncement("");
     setReport(null);
+    // Fetch the results views while the file is analyzed (cached after the first time).
+    void loadResults().catch(() => {});
     analyze(file);
   }
 

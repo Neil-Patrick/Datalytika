@@ -21,9 +21,12 @@ const sans = Manrope({
   variable: "--font-manrope",
 });
 
+// Only dataset values use it, and they show after a file is analyzed, so it
+// isn't preloaded: the browser fetches it when the results first need it.
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
+  preload: false,
 });
 
 export const metadata: Metadata = {
