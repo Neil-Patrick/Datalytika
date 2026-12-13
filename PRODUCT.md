@@ -17,11 +17,11 @@ The job for both: load one file, optionally say what they need from it, and leav
 
 ## Product Purpose
 
-Datassentials is a one-time dataset checker. A user loads a CSV, TSV, or JSON file (an array of objects). They can state requirements, and they get a dataset profile plus a fit report. Success means the user can decide, in one sitting, whether to use the dataset, fix it, or reject it, and can take a written report away with them.
+Datalytika is a one-time dataset checker. A user loads a CSV, TSV, or JSON file (an array of objects). They can state requirements, and they get a dataset profile plus a fit report. Success means the user can decide, in one sitting, whether to use the dataset, fix it, or reject it, and can take a written report away with them.
 
 ## Positioning
 
-**The fit check leads.** Most tools profile a dataset. Datassentials judges it against what the user says they need: minimum rows, required columns, expected column types, missing-value limits, target class balance, and duplicates. The result is a Fits / Fits with warnings / Does not fit verdict, with a reason for every check.
+**The fit check leads.** Most tools profile a dataset. Datalytika judges it against what the user says they need: minimum rows, required columns, expected column types, missing-value limits, target class balance, and duplicates. The result is a Fits / Fits with warnings / Does not fit verdict, with a reason for every check.
 
 **Privacy is the trust guarantee underneath.** Files are parsed and analyzed entirely in the browser, in a Web Worker. Nothing is uploaded, stored, or logged. Clear releases everything.
 
@@ -46,7 +46,7 @@ Datassentials is a one-time dataset checker. A user loads a CSV, TSV, or JSON fi
 
 ## Brand Commitments
 
-- **Name**: Datassentials.
+- **Name**: Datalytika.
 - **Voice**: a friendly guide. It is warm and explains what a finding means and what to do next, while staying exact about numbers and never overstating. Statuses are always given as words, never conveyed by color alone.
 
 ## Evidence on Hand

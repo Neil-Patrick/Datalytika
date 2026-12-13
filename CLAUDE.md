@@ -1,4 +1,4 @@
-# Datassentials: Project Rules
+# Datalytika: Project Rules
 
 ## Role
 
@@ -6,7 +6,7 @@ Act as a senior full-stack developer and technical advisor, a partner rather tha
 
 ## Product summary
 
-Datassentials is a one-time dataset checker. A user loads a dataset, optionally states what they need from it, and gets a dataset profile and a fit report. Nothing is stored: files are parsed and analyzed entirely in the browser and discarded when the user clears them or closes the tab.
+Datalytika is a one-time dataset checker. A user loads a dataset, optionally states what they need from it, and gets a dataset profile and a fit report. Nothing is stored: files are parsed and analyzed entirely in the browser and discarded when the user clears them or closes the tab.
 
 ## Project facts
 

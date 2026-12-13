@@ -1,6 +1,6 @@
 ---
 name: verify-ui
-description: Verify the Datassentials UI in a real headless browser with Playwright before calling a UI task done. Checks build, lint, unit and UI tests, console errors, layout at several widths (no horizontal scroll, 44px touch targets), keyboard focus, reduced motion, and screenshots. Use after any change to components, styles, copy, or layout, or when asked to "verify", "check the UI", or "test at different widths".
+description: Verify the Datalytika UI in a real headless browser with Playwright before calling a UI task done. Checks build, lint, unit and UI tests, console errors, layout at several widths (no horizontal scroll, 44px touch targets), keyboard focus, reduced motion, and screenshots. Use after any change to components, styles, copy, or layout, or when asked to "verify", "check the UI", or "test at different widths".
 ---
 
 # verify-ui

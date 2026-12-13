@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-03T13:24:37.117Z",
-  "title": "Design System: Datassentials",
+  "title": "Design System: Datalytika",
   "extensions": {
     "colorMeta": {
       "contact-paper": {
@@ -559,7 +559,7 @@
   ],
   "narrative": {
     "northStar": "The Exposure Record",
-    "overview": "Datassentials reads like a darkroom printer's record card, laid out on contact paper. The file's facts are the print: neutral, exact, set on white panels over a near-white canvas. The user's own requirements are the one filtration colour on the card, filter magenta, so anything the user asked for is visibly different from anything the file contains. Every result is written out in a word (Pass, Warning, Fail; Fits, Fits with warnings, Does not fit), so the verdict reads at a glance, in colour or without it. Missing values in the profile are a hatched bar.\n\nThe voice is polished and exact. Modern product polish, quiet neutrals, and one bold accent carry the page; numbers stay precise and nothing is decorative. Tall condensed capitals give headings, the verdict and the headline numbers their weight. The page opens with one persuasive moment (the promise and two ways in, centred) and then becomes a working tool. The site is light only: the dark theme was removed on 2026-12-03, and `color-scheme` is fixed to light.\n\nThis system replaced the \"Field book\" direction (yellow cover band, grid paper, system fonts), which read as plain. It is a sibling to the author's portfolio with its own identity: it does not use the portfolio's teal, its Saira Condensed or IBM Plex type, its notched corners, or its pulse-grid background.",
+    "overview": "Datalytika reads like a darkroom printer's record card, laid out on contact paper. The file's facts are the print: neutral, exact, set on white panels over a near-white canvas. The user's own requirements are the one filtration colour on the card, filter magenta, so anything the user asked for is visibly different from anything the file contains. Every result is written out in a word (Pass, Warning, Fail; Fits, Fits with warnings, Does not fit), so the verdict reads at a glance, in colour or without it. Missing values in the profile are a hatched bar.\n\nThe voice is polished and exact. Modern product polish, quiet neutrals, and one bold accent carry the page; numbers stay precise and nothing is decorative. Tall condensed capitals give headings, the verdict and the headline numbers their weight. The page opens with one persuasive moment (the promise and two ways in, centred) and then becomes a working tool. The site is light only: the dark theme was removed on 2026-12-03, and `color-scheme` is fixed to light.\n\nThis system replaced the \"Field book\" direction (yellow cover band, grid paper, system fonts), which read as plain. It is a sibling to the author's portfolio with its own identity: it does not use the portfolio's teal, its Saira Condensed or IBM Plex type, its notched corners, or its pulse-grid background.",
     "keyCharacteristics": [
       "Light only: Contact Paper canvas, white rounded panels with a soft lift.",
       "Filter magenta only for the user's spec and the one main action on screen.",

@@ -13,12 +13,12 @@ metadata:
   category: seo
 ---
 
-> **Local install note (Datassentials):** only this SKILL.md and `LICENSE.txt` are
+> **Local install note (Datalytika):** only this SKILL.md and `LICENSE.txt` are
 > installed, knowledge-only. The plugin's `scripts/` folder (`sitemap_discovery.py`)
 > and the sibling `../seo-plan/assets/` templates are **not** installed, so do not
 > run `${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo` or load templates. Instead, check
 > by hand: run `npm run build && npm run start`, open `/sitemap.xml` and
-> `/robots.txt`, and validate them against the rules below. Datassentials is a
+> `/robots.txt`, and validate them against the rules below. Datalytika is a
 > single-page tool, so expect one URL.
 
 # Sitemap Analysis & Generation

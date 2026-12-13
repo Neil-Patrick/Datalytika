@@ -12,7 +12,7 @@ metadata:
   category: seo
 ---
 
-> **Local install note (Datassentials):** only this SKILL.md, `references/` and
+> **Local install note (Datalytika):** only this SKILL.md, `references/` and
 > `LICENSE.txt` are installed, knowledge-only. The plugin's `scripts/` folder and the
 > sibling `../seo/references/schema-types.md` are **not** installed, so do not run
 > `${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo`. Instead, check by hand: read the

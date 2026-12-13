@@ -1,5 +1,5 @@
 ---
-name: Datassentials
+name: Datalytika
 description: A one-time dataset checker drawn as an exposure record on contact paper, with neutral facts, the user's spec in filter magenta, verdicts in plain words, and charts in one calm blue.
 colors:
   contact-paper: "#fafafa"
@@ -136,13 +136,13 @@ components:
     size: "48px"
 ---
 
-# Design System: Datassentials
+# Design System: Datalytika
 
 ## Overview
 
 **Creative North Star: "The Exposure Record"**
 
-Datassentials reads like a darkroom printer's record card, laid out on contact paper. The file's facts are the print: neutral, exact, set on white panels over a near-white canvas. The user's own requirements are the one filtration colour on the card, filter magenta, so anything the user asked for is visibly different from anything the file contains. Every result is written out in a word (Pass, Warning, Fail; Fits, Fits with warnings, Does not fit), so the verdict reads at a glance, in colour or without it. Missing values in the profile are a hatched bar.
+Datalytika reads like a darkroom printer's record card, laid out on contact paper. The file's facts are the print: neutral, exact, set on white panels over a near-white canvas. The user's own requirements are the one filtration colour on the card, filter magenta, so anything the user asked for is visibly different from anything the file contains. Every result is written out in a word (Pass, Warning, Fail; Fits, Fits with warnings, Does not fit), so the verdict reads at a glance, in colour or without it. Missing values in the profile are a hatched bar.
 
 The voice is polished and exact. Modern product polish, quiet neutrals, and one bold accent carry the page; numbers stay precise and nothing is decorative. Tall condensed capitals give headings, the verdict and the headline numbers their weight. The page opens with one persuasive moment (the promise and two ways in, centred) and then becomes a working tool. The site is light only: the dark theme was removed on 2026-12-03, and `color-scheme` is fixed to light.
 
@@ -161,7 +161,7 @@ This system replaced the "Field book" direction (yellow cover band, grid paper, 
 A near-white neutral record with one filtration colour, three status inks, and a separate, validated set for charts.
 
 ### Primary
-- **Filter Magenta** (`filter-magenta`): the fill of the one main action at a time ("Load a dataset", then "Set requirements" / "Edit requirements", then "Check fit" inside the popup), the wordmark's "ss", the logo's verdict column, the short rule above the hero headline, and the progress bar. It carries a soft glow of its own colour.
+- **Filter Magenta** (`filter-magenta`): the fill of the one main action at a time ("Load a dataset", then "Set requirements" / "Edit requirements", then "Check fit" inside the popup), the wordmark's "LYTIKA", the logo's verdict column, the short rule above the hero headline, and the progress bar. It carries a soft glow of its own colour.
 - **Spec Magenta** (`spec-magenta`): everything the user asked for, written in text: field values (including the chart builder's choices), the "You need" column, column names the user typed, the one magenta word in the headline. Also the focus ring and the primary button's hover fill.
 
 ### Neutral
@@ -298,7 +298,7 @@ On every full load the page opens behind a plain Paper screen showing the logo w
 Every file load shows the magenta progress bar under the status line filling to 100% before the results appear (`src/lib/loadingBar.ts`, `src/hooks/useLoadingBar.ts`). It never runs ahead of the real progress (the worker's phases mapped onto one bar), takes at least 1s to fill so an instant file still shows it, then holds full for 150ms; it adds at most about 1.15s to a load and nothing beyond the hold to one already slower than that. The status line names the phase under the bar. No percentage is shown in text, since the phase weights are rough. With reduced motion the bar shows only the real progress and the results appear at once.
 
 ### Navigation and Shell
-A slim header with only the logo and the wordmark in condensed caps with a magenta "ss". Under the hero buttons, three privacy facts ("In your browser", "No uploads", "Nothing saved") sit in one row, each with a small line icon, split by hairlines from 40rem and wrapping on phones; no pill, no glowing dot. The footer carries the logo and wordmark, the full privacy sentence with a lock icon, the copyright line, and a Contact list (email, LinkedIn, portfolio) with icons; each label has a 1px Edge Gray underline that grows into a 2px Spec Magenta one from the left on hover or keyboard focus. There is no other navigation; the hero's two buttons lead into the tool.
+A slim header with only the logo and the wordmark in condensed caps, DATA then a magenta "LYTIKA". Under the hero buttons, three privacy facts ("In your browser", "No uploads", "Nothing saved") sit in one row, each with a small line icon, split by hairlines from 40rem and wrapping on phones; no pill, no glowing dot. The footer carries the logo and wordmark, the full privacy sentence with a lock icon, the copyright line, and a Contact list (email, LinkedIn, portfolio) with icons; each label has a 1px Edge Gray underline that grows into a 2px Spec Magenta one from the left on hover or keyboard focus. There is no other navigation; the hero's two buttons lead into the tool.
 
 ### Back to Top
 A 48px secondary-style button, fixed bottom right, with the panel shadow and an up arrow; its accessible name is "Back to top". It rises in once the visitor is past halfway down the page and is hidden (and out of the tab order) above that. It glides to the top, then moves focus to the headline. The footer leaves room under its links so the button never covers one.

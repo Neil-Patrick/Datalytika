@@ -60,7 +60,7 @@ OWN-WORLD:
 STORY: The visitor sees a bold promise and a real verdict in the hero, plus three steps. They load a file or try a sample, type what they need (it appears in magenta), and read a verdict whose meter shows pass, warn and fail at a glance. They scan the check table and the column bars for what's off, download the report, and leave.
 
 FIRST VIEWPORT:
-- A slim header: the wordmark (condensed caps, "ss" in magenta) and a "Runs in your browser · nothing uploaded" pill with a live green dot.
+- A slim header: the wordmark (condensed caps, "LYTIKA" in magenta) and a "Runs in your browser · nothing uploaded" pill with a live green dot.
 - **Hero:**
   - left: a 3rem magenta rule, then the condensed uppercase headline up to about 5.8rem with one magenta word, then the lead sentence, then "Load a dataset" (primary, magenta with glow) and "Try a sample"
   - right: a rounded verdict proof card with the hatched pass, warn and fail meter

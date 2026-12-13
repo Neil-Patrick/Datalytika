@@ -1,8 +1,8 @@
-# Datassentials
+# Datalytika
 
-Check a dataset in your browser. Datassentials profiles a file and tells you whether it fits your project. You load a CSV, TSV, or JSON file, say what you need from it, and get a verdict with a reason for every check. Your data never leaves your device.
+Check a dataset in your browser. Datalytika profiles a file and tells you whether it fits your project. You load a CSV, TSV, or JSON file, say what you need from it, and get a verdict with a reason for every check. Your data never leaves your device.
 
-**Live site:** https://datassentials.vercel.app
+**Live site:** https://datalytika.vercel.app
 
 ## What it does
 
