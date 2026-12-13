@@ -136,16 +136,11 @@ Search engines and link previews get everything from static files built with the
 - **Deliberately left out:** FAQ structured data (Google stopped showing FAQ rich results for all sites in May 2026), prices and ratings in the structured data (there are none to state), and `lastmod`, `priority` and `changefreq` in the sitemap (Google ignores the last two, and a build date in `lastmod` would claim a change on every deploy).
 - **Regenerating the preview image and icon** after a design or copy change: `npm run build && npm run start -- -p 3100`, then `node scripts/render-og.mjs`. It draws them from the built site, so the fonts, logo and colours are the real ones.
 
-### After the first deploy
+### Search engine tools
 
-Only the site's owner can do these:
+The site isn't registered with Google Search Console or Bing Webmaster Tools, and carries no verification tag. Search engines can still find and index it on their own through robots.txt and the sitemap; registering only speeds that up and adds reports. To register later, add the site as a property, verify it (a URL-prefix property's HTML tag goes in `metadata.verification` in `src/app/layout.tsx`), and submit `/sitemap.xml`.
 
-1. **Google Search Console:** add the site as a property (a Domain property if you have a custom domain, otherwise a URL-prefix property for the `.vercel.app` address), verify it, then submit `https://<your-domain>/sitemap.xml` under Sitemaps. Use URL Inspection on the home page and choose Request indexing to speed up the first crawl.
-2. **Bing Webmaster Tools** (also feeds DuckDuckGo and Yahoo): sign in and import the site from Search Console.
-3. **Check the link preview** by pasting the address into LinkedIn's Post Inspector or a chat app.
-4. **Update "Live site"** at the top of this README.
-
-Indexing usually takes a few days after the sitemap is submitted.
+After a change of address, check the link preview by pasting the address into LinkedIn's Post Inspector or a chat app, and update "Live site" at the top of this README.
 
 ## Project structure
 

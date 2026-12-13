@@ -20,8 +20,8 @@ test("the page carries its title, description, canonical link and share tags", a
   expect(await meta(page, "name", "description")).toBe(copy.meta.description);
   expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe(HOME);
   expect(await meta(page, "name", "robots")).toBe("index, follow");
-  // Search Console ownership check (keep it: Google rechecks it).
-  expect(await meta(page, "name", "google-site-verification")).toBe("nmYI-9ATTLOTQRgr8Y8hda8t5h2gI-rn1z7R1mdyfys");
+  // No search-engine verification tag: Search Console isn't used.
+  await expect(page.locator('meta[name="google-site-verification"]')).toHaveCount(0);
 
   expect(await meta(page, "property", "og:title")).toBe(copy.meta.title);
   expect(await meta(page, "property", "og:description")).toBe(copy.meta.description);

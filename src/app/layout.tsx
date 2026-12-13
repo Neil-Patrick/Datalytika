@@ -59,10 +59,6 @@ export const metadata: Metadata = {
     description: meta.description,
   },
   robots: { index: true, follow: true },
-  // Google Search Console ownership check for the datassentials.vercel.app property
-  // (the address before the rename to Datalytika). Public by
-  // design (it only proves ownership); keep it, as Google rechecks it.
-  verification: { google: "nmYI-9ATTLOTQRgr8Y8hda8t5h2gI-rn1z7R1mdyfys" },
 };
 
 export const viewport: Viewport = {
