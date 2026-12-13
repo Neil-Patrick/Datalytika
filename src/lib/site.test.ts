@@ -10,8 +10,8 @@ describe("SITE_URL", () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it("uses Vercel's production domain over HTTPS", async () => {
-    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "datassentials.example.app");
-    expect(await loadSiteUrl()).toBe("https://datassentials.example.app");
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "datalytika.example.app");
+    expect(await loadSiteUrl()).toBe("https://datalytika.example.app");
   });
 
   it("falls back to the local dev server without it", async () => {

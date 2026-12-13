@@ -33,7 +33,7 @@ test("the FAQ sits under the tool, and the footer closes the page with contact l
   expect(faq!.y).toBeGreaterThanOrEqual(load!.y + load!.height);
 
   const footer = page.getByRole("contentinfo");
-  await expect(footer).toContainText("Datassentials");
+  await expect(footer).toContainText("Datalytika");
   await expect(footer).toContainText("Your file stays on this device. Nothing is uploaded or saved.");
   await expect(footer).toContainText("© 2026 Neil Patrick Pajadan");
   const contact = footer.getByRole("navigation", { name: "Contact" });

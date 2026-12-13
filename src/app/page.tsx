@@ -29,7 +29,7 @@ function LockIcon() {
 
 const shell = "mx-auto w-full max-w-6xl px-4 sm:px-6";
 
-/** The mark, then "Datassentials" in display caps with the magenta "ss". */
+/** The mark, then "Datalytika" in display caps with a magenta "lytika". */
 function Wordmark() {
   const w = copy.page.wordmark;
   return (

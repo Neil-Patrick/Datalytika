@@ -17,7 +17,7 @@ test("the hero states the promise, with one page heading", async ({ page }) => {
 });
 
 test("the header holds only the logo and wordmark; the privacy facts sit under the hero buttons", async ({ page }) => {
-  await expect(page.locator("header")).toHaveText("Datassentials");
+  await expect(page.locator("header")).toHaveText("Datalytika");
   // The logo is decorative: the wordmark beside it carries the name.
   await expect(page.locator('header svg[aria-hidden="true"] [data-logo-verdict]')).toHaveCount(3);
   const badge = page.getByRole("list").filter({ hasText: "In your browser" });

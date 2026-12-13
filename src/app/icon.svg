@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <!-- The Datassentials mark simplified for small sizes: a 2×2 sheet with a fit (solid) and a warning (hatched) cell. -->
+  <!-- The Datalytika mark simplified for small sizes: a 2×2 sheet with a fit (solid) and a warning (hatched) cell. -->
   <style>
     .ink { stroke: #0b0b0d; }
     @media (prefers-color-scheme: dark) { .ink { stroke: #ffffff; } }

@@ -74,12 +74,12 @@ describe("escapeText", () => {
 
 describe("exportFileName", () => {
   it.each<[string, "md" | "json", string]>([
-    ["sales.csv", "md", "datassentials-sales.md"],
-    ["Sales Report 2024.json", "json", "datassentials-Sales-Report-2024.json"],
-    ["../../etc/passwd", "md", "datassentials-etc-passwd.md"],
-    ["名前.csv", "md", "datassentials-dataset.md"],
-    [".csv", "md", "datassentials-dataset.md"],
-    ["a".repeat(100) + ".csv", "md", `datassentials-${"a".repeat(60)}.md`],
+    ["sales.csv", "md", "datalytika-sales.md"],
+    ["Sales Report 2024.json", "json", "datalytika-Sales-Report-2024.json"],
+    ["../../etc/passwd", "md", "datalytika-etc-passwd.md"],
+    ["名前.csv", "md", "datalytika-dataset.md"],
+    [".csv", "md", "datalytika-dataset.md"],
+    ["a".repeat(100) + ".csv", "md", `datalytika-${"a".repeat(60)}.md`],
   ])("%j (%s) -> %j", (name, ext, expected) => {
     expect(exportFileName(name, ext)).toBe(expected);
   });
@@ -98,7 +98,7 @@ describe("toJson", () => {
       "maxMissingPctPerColumn",
       "target",
     ]);
-    expect(parsed).toMatchObject({ generator: "Datassentials", exportedAt: NOW, engineVersion: SMALL.rules.engineVersion });
+    expect(parsed).toMatchObject({ generator: "Datalytika", exportedAt: NOW, engineVersion: SMALL.rules.engineVersion });
   });
 
   it("keeps formula-like and markup values exactly", () => {
@@ -123,7 +123,7 @@ describe("toMarkdown: content", () => {
   const md = toMarkdown(SMALL, report, NOW);
 
   it("starts with a title naming the file", () => {
-    expect(md.startsWith("# Datassentials report: `small.csv`\n")).toBe(true);
+    expect(md.startsWith("# Datalytika report: `small.csv`\n")).toBe(true);
   });
 
   it("states the export time and privacy", () => {
@@ -227,6 +227,6 @@ describe("toMarkdown: hostile values", () => {
 
   it("keeps each value on its line (no injected headings)", () => {
     const headings = md.split("\n").filter((l) => l.startsWith("#"));
-    for (const h of headings) expect(h).toMatch(/^#{1,3} (Datassentials report|Fit report|Requirements|Dataset summary|File structure notes|Columns|Rules used|`)/);
+    for (const h of headings) expect(h).toMatch(/^#{1,3} (Datalytika report|Fit report|Requirements|Dataset summary|File structure notes|Columns|Rules used|`)/);
   });
 });

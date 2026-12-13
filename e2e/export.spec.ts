@@ -56,7 +56,7 @@ test("full flow: requirements, report, and both downloads", async ({ page }) => 
   expect(data.report.verdict).toBe("does_not_fit");
   expect(data.report.checks.map((c: { status: string }) => c.status)).toEqual(["fail", "fail"]);
   expect(data.report.requirements).toEqual({ minRows: 10, allowDuplicates: false });
-  expect(data.generator).toBe("Datassentials");
+  expect(data.generator).toBe("Datalytika");
 });
 
 test("neutralizes hostile values in Markdown but keeps them exact in JSON", async ({ page }) => {

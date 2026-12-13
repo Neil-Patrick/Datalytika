@@ -18,7 +18,7 @@ import type { CheckStatus, ColumnProfile, DatasetProfile, FitReport, Requirement
  * - No tables, so a | in a value can't break the layout.
  */
 
-const GENERATOR = "Datassentials";
+const GENERATOR = "Datalytika";
 const PRIVACY_NOTE = "Generated in the browser. The dataset was not uploaded or stored.";
 
 const VERDICTS: Record<Verdict, string> = {
@@ -213,7 +213,7 @@ export function escapeText(text: string): string {
   return text.replace(/\r\n|\r|\n/g, " ").replace(/[\\`*_{}[\]<>()#|~!&]/g, (ch) => `\\${ch}`);
 }
 
-/** Download name like "datassentials-sales-2024.md", safe on every OS. */
+/** Download name like "datalytika-sales-2024.md", safe on every OS. */
 export function exportFileName(sourceName: string, extension: "md" | "json"): string {
   const base = sourceName.replace(/\.[^./\\]*$/, "");
   const safe = base
@@ -221,5 +221,5 @@ export function exportFileName(sourceName: string, extension: "md" | "json"): st
     .replace(/-+/g, "-")
     .replace(/^[-.]+|[-.]+$/g, "")
     .slice(0, 60);
-  return `datassentials-${safe || "dataset"}.${extension}`;
+  return `datalytika-${safe || "dataset"}.${extension}`;
 }

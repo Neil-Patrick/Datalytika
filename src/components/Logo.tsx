@@ -45,7 +45,7 @@ function Outline({ x, y }: { x: number; y: number }) {
 }
 
 /**
- * The Datassentials mark, "checked sheet": a 3×3 data grid whose last column
+ * The Datalytika mark, "checked sheet": a 3×3 data grid whose last column
  * is the verdict, in the fit report's own language: solid magenta for fit,
  * hatched for warning, cross-hatched for not fit. The grid is the current
  * text colour (ink), the verdicts the accent. Decorative: the wordmark beside

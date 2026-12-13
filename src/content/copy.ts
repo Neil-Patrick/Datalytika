@@ -11,15 +11,15 @@ const maxMb = Math.round(MAX_FILE_BYTES / (1024 * 1024));
 export const copy = {
   /** What search results, browser tabs and link previews show (src/app/layout.tsx). */
   meta: {
-    name: "Datassentials",
-    title: "Datassentials: Check CSV and JSON datasets in your browser",
+    name: "Datalytika",
+    title: "Datalytika: Check CSV and JSON datasets in your browser",
     description:
       "Check a CSV, TSV or JSON file in your browser: profile its columns, types and missing values, and get a clear fit verdict. Nothing is uploaded or saved.",
     author: "Neil Patrick Pajadan",
   },
   page: {
-    /** The wordmark splits around the magenta "ss". */
-    wordmark: { before: "Data", mark: "ss", after: "entials" },
+    /** The wordmark: "Data", then "lytika" in magenta. */
+    wordmark: { before: "Data", mark: "lytika", after: "" },
     /** The privacy facts under the hero buttons. */
     facts: { browser: "In your browser", uploads: "No uploads", saved: "Nothing saved" },
     privacy: "Your file stays on this device. Nothing is uploaded or saved.",
