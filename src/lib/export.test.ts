@@ -133,7 +133,7 @@ describe("toMarkdown: content", () => {
   it("shows the verdict and every check", () => {
     expect(md).toContain("**Verdict: Does not fit** (0 passed, 1 warning, 2 failed)");
     expect(md).toContain("- **Fail**: Minimum rows. 4 rows is below the minimum of 10.");
-    expect(md).toContain("- **Warn**: Required column: City.");
+    expect(md).toContain("- **Warning**: Required column: City.");
     expect(md).toContain("- **Fail**: Duplicate rows. 1 row repeats an earlier row, and duplicates are not allowed.");
   });
 

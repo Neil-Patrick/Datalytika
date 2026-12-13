@@ -26,7 +26,8 @@ const VERDICTS: Record<Verdict, string> = {
   fits_with_warnings: "Fits with warnings",
   does_not_fit: "Does not fit",
 };
-const STATUSES: Record<CheckStatus, string> = { pass: "Pass", warn: "Warn", fail: "Fail" };
+// The same words the page shows (copy.report.statuses). JSON keeps the raw keys (pass, warn, fail).
+const STATUSES: Record<CheckStatus, string> = { pass: "Pass", warn: "Warning", fail: "Fail" };
 const DELIMITER_NAMES: Record<string, string> = { ",": "comma", ";": "semicolon", "\t": "tab", "|": "pipe" };
 
 // ---------------------------------------------------------------------------
